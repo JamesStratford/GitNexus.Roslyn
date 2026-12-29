@@ -6,7 +6,7 @@ across files, generic return types, LINQ, dictionary lookups, inferred
 locals and conditional access. Two calls from the same method to the
 same target count as one pair.
 
-## Result on GitNexus 1.6.12
+## Local result on GitNexus 1.6.12
 
 | Index | Expected pairs found | Unexpected pairs | Time to index |
 | --- | ---: | ---: | ---: |
@@ -26,6 +26,26 @@ for a machine slot and querying the graph. The native run went first, so
 cache warmth and machine load may affect the comparison. This small fixture
 targets known binding challenges. It cannot estimate repository-wide recall
 or predict overhead for larger projects.
+
+## GitHub-hosted results
+
+The [first compatibility run](https://github.com/JamesStratford/GitNexus.Roslyn/actions/runs/52432562970)
+installed GitNexus 1.6.12 from npm for each job. All four native indexes
+found 5 of 13 expected pairs. Each additionally missed `Assign → Reserve`
+and `Assign → Dispatch` across partial class files. Each enhanced index
+found 13 of 13 and persisted eight Roslyn edges. Neither configuration
+reported unexpected pairs. The reason for the local baseline difference
+has not been isolated.
+
+| Runner | Node.js | Native | With Roslyn |
+| --- | ---: | ---: | ---: |
+| Ubuntu | 22 | 8.855 s | 6.144 s |
+| Ubuntu | 24 | 5.750 s | 3.407 s |
+| Windows | 22 | 26.306 s | 26.656 s |
+| Windows | 24 | 28.718 s | 22.743 s |
+
+Each cell is a single measurement. The fixed run order and varying setup
+costs make these timings unsuitable for claiming a speedup.
 
 ## Reproduce
 

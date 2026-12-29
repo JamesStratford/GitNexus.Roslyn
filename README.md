@@ -11,9 +11,9 @@ This is an independent integration. GitNexus is installed separately. The
 preload uses an internal ingestion phase and only enables graph writes on
 **GitNexus 1.6.12**. Other versions keep their native analysis.
 
-In a [reproducible four-file benchmark](BENCHMARKS.md), GitNexus resolved
-7 of 13 expected caller pairs on its own and 13 of 13 with Roslyn. The
-adapter added 1.858 seconds to that indexing run.
+In a [four-file benchmark](BENCHMARKS.md), GitNexus resolved 5 of 13
+expected caller pairs on GitHub-hosted runners and 7 of 13 locally.
+With Roslyn, all five runs resolved 13 of 13.
 
 ## Build and test
 
@@ -100,7 +100,6 @@ Force a new analysis when the adapter or these symbols change.
   constructors and runtime dispatch are outside the graph supplement.
 - A missing compiler or unsupported analyzer can leave a native-only graph.
   Inspect logs before relying on negative results.
-
 
 ## Licence
 
