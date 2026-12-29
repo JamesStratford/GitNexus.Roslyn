@@ -1,5 +1,7 @@
 # GitNexus.Roslyn
 
+[![Compatibility](https://github.com/JamesStratford/GitNexus.Roslyn/actions/workflows/compatibility.yml/badge.svg)](https://github.com/JamesStratford/GitNexus.Roslyn/actions/workflows/compatibility.yml)
+
 A standalone C# companion for GitNexus. Roslyn resolves calls across source
 files, including partial classes and overloads. The adapter adds missing
 `CALLS` edges while GitNexus builds its graph, before process and impact
@@ -9,9 +11,13 @@ This is an independent integration. GitNexus is installed separately. The
 preload uses an internal ingestion phase and only enables graph writes on
 **GitNexus 1.6.12**. Other versions keep their native analysis.
 
+In a [reproducible four-file benchmark](BENCHMARKS.md), GitNexus resolved
+7 of 13 expected caller pairs on its own and 13 of 13 with Roslyn. The
+adapter added 1.858 seconds to that indexing run.
+
 ## Build and test
 
-Use the .NET 10 SDK and Node.js 22 or 24. From this repository run
+Use the .NET 10 SDK and Node.js 22.18+ or 24.11+. From this repository run
 
 ```sh
 node test.mjs
@@ -19,8 +25,7 @@ node test.mjs
 
 The test runner publishes the helper and adapter to `artifacts/adapter` and
 exercises those files. The project references Roslyn from the installed SDK.
-Tests create isolated
-temporary C# files and a small graph fixture. They check overload resolution,
+Tests use temporary C# files and a graph fixture to check overload resolution,
 partial declarations, duplicate calls, ambiguous and missing endpoints,
 source discovery, conditional compilation, references and signature changes.
 Keep the published folder together. It includes the preload, the helper and
@@ -95,3 +100,12 @@ Force a new analysis when the adapter or these symbols change.
   constructors and runtime dispatch are outside the graph supplement.
 - A missing compiler or unsupported analyzer can leave a native-only graph.
   Inspect logs before relying on negative results.
+
+
+## Licence
+
+The code and documentation in this repository are available under the
+[MIT licence](LICENSE). This independent project does not bundle GitNexus.
+[GitNexus 1.6.12](https://github.com/abhigyanpatwari/GitNexus/blob/v1.6.12/LICENSE)
+has its own PolyForm Noncommercial licence. Its terms still apply when
+using the analyzer. Roslyn and the .NET SDK retain their respective licences.

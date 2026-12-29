@@ -82,3 +82,5 @@ try {
 } finally {
 	rmSync(fixture, {recursive: true, force: true});
 }
+
+if (process.argv[2]) await import('./compatibility.mjs');
