@@ -14,11 +14,12 @@ preload uses an internal ingestion phase and only enables graph writes on
 Use the .NET 10 SDK and Node.js 22 or 24. From this repository run
 
 ```sh
-dotnet publish Callers.csproj -c Release -o artifacts/adapter
 node test.mjs
 ```
 
-The project references Roslyn from the installed SDK. Tests create isolated
+The test runner publishes the helper and adapter to `artifacts/adapter` and
+exercises those files. The project references Roslyn from the installed SDK.
+Tests create isolated
 temporary C# files and a small graph fixture. They check overload resolution,
 partial declarations, duplicate calls, ambiguous and missing endpoints,
 source discovery, conditional compilation, references and signature changes.

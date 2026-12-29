@@ -4,7 +4,12 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { supplement } from './roslyn.mjs';
+// Test the exact published pair that will run inside the analyzer.
+const root = fileURLToPath(new URL('.', import.meta.url));
+execFileSync('dotnet', ['publish', 'Callers.csproj', '-c', 'Release', '-o', 'artifacts/adapter'],
+	{cwd: root, stdio: 'inherit'});
+const { supplement } = await import('./artifacts/adapter/roslyn.mjs');
+const dll = join(root, 'artifacts', 'adapter', 'Callers.dll');
 
 const fixture = mkdtempSync(join(tmpdir(), 'callers-'));
 try {
@@ -20,7 +25,6 @@ try {
 		'}'
 	].join('\n'));
 	writeFileSync(join(fixture, 'Code', 'Helper.cs'), 'partial class Jobs { public void Help() {} }');
-	const dll = fileURLToPath(new URL('./bin/Release/net10.0/Callers.dll', import.meta.url));
 	const facts = JSON.parse(execFileSync('dotnet', [dll, fixture], { encoding: 'utf8' }));
 	const nodes = facts.declarations.map(({path, name, line}) => ({
 		id: name + line, label: 'Method', properties: {filePath: path, name, startLine: line - 1}
